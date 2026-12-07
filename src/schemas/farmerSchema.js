@@ -1,6 +1,6 @@
 
 import { z } from "zod";
-import { locationData } from "../data/locationData";
+//import { locationData } from "../data/locationData";
 
 export const farmerSchema = z.object({
 
@@ -24,17 +24,6 @@ export const farmerSchema = z.object({
     .trim()
     .email("Enter a valid email address"),
 
-  dob: z
-    .string()
-    .refine((value) => {
-      const date = new Date(value + "T00:00:00");
-
-      return (
-        value !== "" &&
-        !Number.isNaN(date.getTime()) &&
-        date <= new Date()
-      );
-    }, "Enter a valid date of birth"),
 
   gender: z
     .enum(["Male", "Female", "Other"], {
@@ -52,17 +41,16 @@ export const farmerSchema = z.object({
     .string()
     .min(1, "Select district"),
 
+    tehsil  : z
+    .string()
+    .min(1, "Select tehsil"),
+
+   
   village: z
     .string()
     .min(1, "Select village"),
 
-  pincode: z
-    .string()
-    .regex(
-      /^[1-9][0-9]{5}$/,
-      "Enter a valid 6-digit PIN code"
-    ),
-
+ 
 
   // Agricultural Information
 
@@ -99,20 +87,7 @@ export const farmerSchema = z.object({
   ),
 
 
-  // Educational Information
-
-  education: z.enum(
-    ["None", "Primary", "10th", "12th",
-     "Graduate", "Postgraduate"],
-    { message: "Select qualification" }
-  ),
-
-  language: z.enum(
-    ["Hindi", "English", "Marathi", "Gujarati"],
-    { message: "Select preferred language" }
-  ),
-
-
+  
   // Declaration
 
   declaration: z

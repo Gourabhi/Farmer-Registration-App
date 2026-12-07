@@ -1,16 +1,4 @@
-
-// function RegistrationForm() {
-//   return (
-//     <div>
-//       <h1></h1>
-//     </div>
-//   );
-// }
-
-// export default RegistrationForm;
-
-
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 import { useForm } from "react-hook-form";
 
@@ -18,9 +6,12 @@ import { zodResolver } from "@hookform/resolvers/zod";
 
 import { farmerSchema } from "../schemas/farmerSchema";
 
-import { locationData } from "../data/locationData";
+
 
 import FormField from "./FormField";
+
+// import { registrationSchema }
+//   from "../schemas/registrationSchema";
 
 
 // Reusable Tailwind CSS Classes
@@ -51,6 +42,10 @@ const gridStyle = `
 function RegistrationForm() {
 
   const [success, setSuccess] = useState(false);
+  const [stateList, setStateList] = useState([]);
+  const [locationData, setLocationData] = useState({});
+  const [loading, setLoading] = useState(false);
+  const [locationError, setLocationError] = useState("");
 
   const {
 
@@ -81,6 +76,7 @@ function RegistrationForm() {
       gender: "",
       state: "",
       district: "",
+      tehsil: "",
       village: "",
       pincode: "",
       landArea: "",
@@ -98,68 +94,90 @@ function RegistrationForm() {
   });
 
 
-  // Watch State and District
-
+ // Watch selected location
   const selectedState = watch("state");
-
   const selectedDistrict = watch("district");
+  const selectedTehsil = watch("tehsil");
 
+  useEffect(() => {
+    fetch("/locations/states.json")
+      .then(res => {
+        if (!res.ok) throw new Error("States JSON not found");
+        return res.json();
+      })
+      .then(setStateList)
+      .catch(error => setLocationError(error.message));
+  }, []);
 
-  // State List
+  useEffect(() => {
+    setLocationData({});
+    const state = stateList.find(item => item.name === selectedState);
+    if (!state) {
+      setLoading(false);
+      return;
+    }
+    const controller = new AbortController();
+    setLoading(true);
+    setLocationError("");
+    fetch(`/locations/${state.file}`, { signal: controller.signal })
+      .then(res => {
+        if (!res.ok) throw new Error("State data not found");
+        return res.json();
+      })
+      .then(setLocationData)
+      .catch(error => {
+        if (error.name !== "AbortError") setLocationError(error.message);
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setLoading(false);
+      });
+    return () => controller.abort();
+  }, [selectedState, stateList]);
 
-  const states = Object.keys(locationData);
-
-
-  // District List
-
-  const districts = selectedState
-
-    ? Object.keys(locationData[selectedState] || {})
-
-    : [];
-
-
-  // Village List
-
-  const villages =
-
-    locationData[selectedState]?.[selectedDistrict] || [];
-
-
-  // Maximum Date of Birth
-
-  const today = new Date();
-
-  const maxDate = [
-    today.getFullYear(),
-    String(today.getMonth() + 1).padStart(2, "0"),
-    String(today.getDate()).padStart(2, "0")
-  ].join("-");
-
+  const states = stateList.map(item => item.name).sort();
+  const districts = Object.keys(locationData).sort();
+  const districtData = locationData[selectedDistrict];
+  const tehsils = districtData && !Array.isArray(districtData)
+    ? Object.keys(districtData).sort() : [];
+  const villageData = districtData?.[selectedTehsil];
+  const villages = Array.isArray(villageData)
+    ? [...new Set(villageData)].sort() : [];
 
   // State Change
 
-  const handleStateChange = () => {
+const handleStateChange = () => {
+  setValue("district", "");
+  setValue("tehsil", "");
+  setValue("village", "");
 
-    setValue("district", "");
+  clearErrors([
+    "district",
+    "tehsil",
+    "village"
+  ]);
+};
 
-    setValue("village", "");
 
-    clearErrors(["district", "village"]);
+// District Change
 
-  };
+const handleDistrictChange = () => {
+  setValue("tehsil", "");
+  setValue("village", "");
+
+  clearErrors([
+    "tehsil",
+    "village"
+  ]);
+};
 
 
-  // District Change
+// Tehsil Change
 
-  const handleDistrictChange = () => {
+const handleTehsilChange = () => {
+  setValue("village", "");
 
-    setValue("village", "");
-
-    clearErrors("village");
-
-  };
-
+  clearErrors("village");
+};
 
   // Form Submit
 
@@ -309,15 +327,6 @@ function RegistrationForm() {
               />
 
               <FormField
-                label="Date of Birth"
-                name="dob"
-                type="date"
-                max={maxDate}
-                register={register}
-                error={errors.dob}
-              />
-
-              <FormField
                 label="Gender"
                 name="gender"
                 options={[
@@ -338,59 +347,70 @@ function RegistrationForm() {
               02 ADDRESS INFORMATION
           ========================= */}
 
-          <section className={sectionStyle}>
+        <section className={sectionStyle}>
 
-            <h2 className={headingStyle}>
-              02 · Address Information
-            </h2>
+  <h2 className={headingStyle}>
+    02 · Address Information
+  </h2>
+  {locationError && <p className="mb-4 text-sm text-red-600">{locationError}</p>}
 
-            <div className={gridStyle}>
+  <div className={gridStyle}>
 
-              <FormField
-                label="State"
-                name="state"
-                options={states}
-                register={register}
-                error={errors.state}
-                rules={{
-                  onChange: handleStateChange
-                }}
-              />
+    {/* State Dropdown */}
 
-              <FormField
-                label="District"
-                name="district"
-                options={districts}
-                disabled={!selectedState}
-                register={register}
-                error={errors.district}
-                rules={{
-                  onChange: handleDistrictChange
-                }}
-              />
+    <FormField
+      label="State"
+      name="state"
+      options={states}
+      register={register}
+      error={errors.state}
+      rules={{
+        onChange: handleStateChange
+      }}
+    />
 
-              <FormField
-                label="Village / Town"
-                name="village"
-                options={villages}
-                disabled={!selectedDistrict}
-                register={register}
-                error={errors.village}
-              />
+    {/* District Dropdown */}
 
-              <FormField
-                label="PIN Code"
-                name="pincode"
-                placeholder="Enter 6-digit PIN code"
-                maxLength={6}
-                inputMode="numeric"
-                register={register}
-                error={errors.pincode}
-              />
+    <FormField
+      label="District"
+      name="district"
+      options={districts}
+      disabled={!selectedState || loading}
+      register={register}
+      error={errors.district}
+      rules={{
+        onChange: handleDistrictChange
+      }}
+    />
 
-            </div>
+    {/* Tehsil Dropdown - NEW */}
 
-          </section>
+    <FormField
+      label="Sub-District / Tehsil"
+      name="tehsil"
+      options={tehsils}
+      disabled={!selectedDistrict || loading}
+      register={register}
+      error={errors.tehsil}
+      rules={{
+        onChange: handleTehsilChange
+      }}
+    />
+
+    {/* Village Dropdown */}
+
+    <FormField
+      label="Village"
+      name="village"
+      options={villages}
+      disabled={!selectedTehsil || loading}
+      register={register}
+      error={errors.village}
+    />
+
+  </div>
+
+</section>
 
 
           {/* =========================
@@ -419,7 +439,7 @@ function RegistrationForm() {
                 }}
               />
 
-              <FormField
+              {/* <FormField
                 label="Land Ownership"
                 name="ownership"
                 options={[
@@ -429,7 +449,7 @@ function RegistrationForm() {
                 ]}
                 register={register}
                 error={errors.ownership}
-              />
+              /> */}
 
               <FormField
                 label="Primary Crop"
@@ -471,7 +491,7 @@ function RegistrationForm() {
                 error={errors.irrigation}
               />
 
-              <FormField
+              {/* <FormField
                 label="Farming Experience"
                 name="experience"
                 options={[
@@ -494,7 +514,7 @@ function RegistrationForm() {
                 ]}
                 register={register}
                 error={errors.experience}
-              />
+              /> */}
 
               <FormField
                 label="Farming Type"
@@ -530,7 +550,7 @@ function RegistrationForm() {
               04 EDUCATIONAL INFORMATION
           ========================= */}
 
-          <section className={sectionStyle}>
+          {/* <section className={sectionStyle}>
 
             <h2 className={headingStyle}>
               04 · Educational Information
@@ -580,7 +600,7 @@ function RegistrationForm() {
 
             </div>
 
-          </section>
+          </section> */}
 
 
           {/* =========================
