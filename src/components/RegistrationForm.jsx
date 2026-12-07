@@ -39,6 +39,7 @@ function RegistrationForm() {
   const [locationData, setLocationData] = useState({});
   const [loading, setLoading] = useState(false);
   const [locationError, setLocationError] = useState("");
+  const [irrigationOpen, setIrrigationOpen] = useState(false);
 
   const {
     register,
@@ -59,23 +60,17 @@ function RegistrationForm() {
       fullName: "",
       mobile: "",
       email: "",
-      dob: "",
       gender: "",
       state: "",
       district: "",
       tehsil: "",
       village: "",
-      pincode: "",
       landArea: "",
-      ownership: "",
       crop: "",
       cropCategory: "",
       crop: [],
       irrigation: "",
-      experience: "",
       farmingType: "",
-      education: "",
-      language: "",
       declaration: false,
     },
   });
@@ -390,21 +385,6 @@ function RegistrationForm() {
                 }}
               />
 
-              {/* <FormField
-                label="Primary Crop"
-                name="crop"
-                options={[
-                  "Wheat",
-                  "Soybean",
-                  "Banana",
-                  "Cotton",
-                  "Vegetables",
-                  "Other"
-                ]}
-                register={register}
-                error={errors.crop}
-              /> */}
-
               <FormField
                 label="Crop Category"
                 name="cropCategory"
@@ -444,113 +424,81 @@ function RegistrationForm() {
                 />
               </div>
 
-              <FormField
-                label="Irrigation Type"
-                name="irrigation"
-                options={[
-                  {
-                    value: "Drip",
-                    label: "Drip Irrigation",
-                  },
-                  {
-                    value: "Sprinkler",
-                    label: "Sprinkler",
-                  },
-                  {
-                    value: "Flood",
-                    label: "Flood Irrigation",
-                  },
-                  {
-                    value: "Rainfed",
-                    label: "Rainfed",
-                  },
-                ]}
-                register={register}
-                error={errors.irrigation}
-              />
+              <div>
+                <label className="block text-sm font-semibold text-gray-700 mb-2">
+                  Irrigation Type <span className="text-red-500">*</span>
+                </label>
 
+                <select
+                  {...register("irrigationType")}
+                  className="w-full px-4 py-3 border border-gray-300
+    rounded-lg bg-gray-50 outline-none
+    focus:border-green-600 focus:ring-1 focus:ring-green-600"
+                >
+                  <option value="">Select Irrigation Type</option>
+                  <option value="Sprinkler Irrigation">
+                    Sprinkler Irrigation
+                  </option>
+                  <option value="Canal Irrigation">Canal Irrigation</option>
+                  <option value="Tube Well">Tube Well</option>
+                  <option value="Open Well">Open Well</option>
+                  <option value="Borewell">Borewell</option>
+                  <option value="Flood Irrigation">Flood Irrigation</option>
+                  <option value="Furrow Irrigation">Furrow Irrigation</option>
+                  <option value="Rainfed">Rainfed</option>
+                  <option value="Other">Other</option>
+                </select>
+
+                {errors.irrigationType && (
+                  <p className="text-red-500 text-sm mt-1">
+                    {errors.irrigationType.message}
+                  </p>
+                )}
+              </div>
               <FormField
                 label="Farming Type"
                 name="farmingType"
                 options={[
-                  {
-                    value: "Traditional",
-                    label: "Traditional Farming",
-                  },
-                  {
-                    value: "Organic",
-                    label: "Organic Farming",
-                  },
-                  {
-                    value: "Modern",
-                    label: "Modern Farming",
-                  },
-                  {
-                    value: "Mixed",
-                    label: "Mixed Farming",
-                  },
+                  "Traditional Farming",
+                  "Conventional Farming",
+                  "Organic Farming",
+                  "Natural Farming",
+                  "Chemical Farming",
+                  "Mixed Farming",
+                  "Integrated Farming",
+                  "Commercial Farming",
+                  "Subsistence Farming",
+                  "Intensive Farming",
+                  "Extensive Farming",
+                  "Dryland Farming",
+                  "Rainfed Farming",
+                  "Irrigated Farming",
+                  "Precision Farming",
+                  "Smart Farming",
+                  "Sustainable Farming",
+                  "Regenerative Farming",
+                  "Contract Farming",
+                  "Cooperative Farming",
+                  "Polyhouse Farming",
+                  "Greenhouse Farming",
+                  "Shade Net Farming",
+                  "Protected Farming",
+                  "Hydroponic Farming",
+                  "Aquaponic Farming",
+                  "Aeroponic Farming",
+                  "Vertical Farming",
+                  "Agroforestry",
+                  "Permaculture",
+                  "Biodynamic Farming",
+                  "Zero Budget Natural Farming",
+                  "Terrace Farming",
+                  "Other",
                 ]}
                 register={register}
                 error={errors.farmingType}
               />
             </div>
           </section>
-
-          {/* =========================
-              04 EDUCATIONAL INFORMATION
-          ========================= */}
-
-          {/* <section className={sectionStyle}>
-
-            <h2 className={headingStyle}>
-              04 · Educational Information
-            </h2>
-
-            <div className={gridStyle}>
-
-              <FormField
-                label="Qualification"
-                name="education"
-                options={[
-                  {
-                    value: "None",
-                    label: "No Formal Education"
-                  },
-                  {
-                    value: "Primary",
-                    label: "Primary Education"
-                  },
-                  {
-                    value: "10th",
-                    label: "10th Pass"
-                  },
-                  {
-                    value: "12th",
-                    label: "12th Pass"
-                  },
-                  "Graduate",
-                  "Postgraduate"
-                ]}
-                register={register}
-                error={errors.education}
-              />
-
-              <FormField
-                label="Preferred Language"
-                name="language"
-                options={[
-                  "Hindi",
-                  "English",
-                  "Marathi",
-                  "Gujarati"
-                ]}
-                register={register}
-                error={errors.language}
-              />
-
-            </div>
-
-          </section> */}
 
           {/* =========================
               DECLARATION CHECKBOX
