@@ -48,10 +48,6 @@ export const farmerSchema = z
 
     crop: z.array(z.string()).min(1, "Please select at least one crop"),
 
-    // irrigation: z.enum(["Drip", "Sprinkler", "Flood", "Rainfed"], {
-    //   message: "Select irrigation type",
-    // }),
-
     irrigationType: z.string().min(1, "Please select irrigation type"),
 
     experience: z.enum(["0-5", "6-10", "11-20", "20+"], {

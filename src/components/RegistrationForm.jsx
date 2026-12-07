@@ -436,9 +436,6 @@ function RegistrationForm() {
     focus:border-green-600 focus:ring-1 focus:ring-green-600"
                 >
                   <option value="">Select Irrigation Type</option>
-                  <option value="Sprinkler Irrigation">
-                    Sprinkler Irrigation
-                  </option>
                   <option value="Canal Irrigation">Canal Irrigation</option>
                   <option value="Tube Well">Tube Well</option>
                   <option value="Open Well">Open Well</option>
