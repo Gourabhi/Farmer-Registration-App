@@ -50,14 +50,20 @@ export const farmerSchema = z
 
     irrigationType: z.string().min(1, "Please select irrigation type"),
 
-    experience: z.enum(["0-5", "6-10", "11-20", "20+"], {
-      message: "Select farming experience",
-    }),
+    farmingType: z.string().min(1, "Please select farming type"),
 
+    animalHusbandry: z
+  .string()
+  .refine(
+    (value) => ["Yes", "No"].includes(value),
+    "Please select an option"
+  ),
 
-    farmingType: z.enum(["Traditional", "Organic", "Modern", "Mixed"], {
-      message: "Select farming type",
-    }),
+cropSellingLocation: z
+  .string()
+  .trim()
+  .min(2, "Please enter crop selling location")
+  .max(150, "Maximum 150 characters allowed"),
 
     // Declaration
 

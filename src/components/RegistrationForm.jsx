@@ -39,7 +39,6 @@ function RegistrationForm() {
   const [locationData, setLocationData] = useState({});
   const [loading, setLoading] = useState(false);
   const [locationError, setLocationError] = useState("");
-  const [irrigationOpen, setIrrigationOpen] = useState(false);
 
   const {
     register,
@@ -72,6 +71,8 @@ function RegistrationForm() {
       irrigation: "",
       farmingType: "",
       declaration: false,
+      animalHusbandry: "",
+      cropSellingLocation: "",
     },
   });
 
@@ -424,78 +425,142 @@ function RegistrationForm() {
                 />
               </div>
 
-              <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-2">
-                  Irrigation Type <span className="text-red-500">*</span>
-                </label>
+              <div className="col-span-full grid grid-cols-1 md:grid-cols-2 gap-6 w-full">
+                {/* Irrigation Type */}
+                <div>
+                  <label className="block text-sm font-semibold text-gray-800 mb-2">
+                    Irrigation Type <span className="text-red-500">*</span>
+                  </label>
 
-                <select
-                  {...register("irrigationType")}
-                  className="w-full px-4 py-3 border border-gray-300
-    rounded-lg bg-gray-50 outline-none
-    focus:border-green-600 focus:ring-1 focus:ring-green-600"
-                >
-                  <option value="">Select Irrigation Type</option>
-                  <option value="Canal Irrigation">Canal Irrigation</option>
-                  <option value="Tube Well">Tube Well</option>
-                  <option value="Open Well">Open Well</option>
-                  <option value="Borewell">Borewell</option>
-                  <option value="Flood Irrigation">Flood Irrigation</option>
-                  <option value="Furrow Irrigation">Furrow Irrigation</option>
-                  <option value="Rainfed">Rainfed</option>
-                  <option value="Other">Other</option>
-                </select>
+                  <select
+                    {...register("irrigationType")}
+                    className="w-full h-12 px-5 text-sm font-normal
+                    text-gray-800 bg-gray-50 border border-gray-300
+                    rounded-lg outline-none focus:ring-1
+                    focus:ring-green-500 focus:border-green-500"
+                  >
+                    <option value="">Select Irrigation Type</option>
+                    <option value="Drip Irrigation">Drip Irrigation</option>
+                    <option value="Sprinkler Irrigation">
+                      Sprinkler Irrigation
+                    </option>
+                    <option value="Flood Irrigation">Flood Irrigation</option>
+                    <option value="Canal Irrigation">Canal Irrigation</option>
+                    <option value="Tube Well">Tube Well</option>
+                    <option value="Rainfed">Rainfed</option>
+                    <option value="Other">Other</option>
+                  </select>
 
-                {errors.irrigationType && (
-                  <p className="text-red-500 text-sm mt-1">
-                    {errors.irrigationType.message}
-                  </p>
-                )}
+                  {errors.irrigationType && (
+                    <p className="text-red-500 text-xs mt-1">
+                      {errors.irrigationType.message}
+                    </p>
+                  )}
+                </div>
+
+                {/* Farming Type */}
+                <div>
+                  <label className="block text-sm font-semibold text-gray-800 mb-2">
+                    Farming Type <span className="text-red-500">*</span>
+                  </label>
+
+                  <select
+                    {...register("farmingType")}
+                    className="w-full h-12 px-5 text-sm font-normal
+                    text-gray-800 bg-gray-50 border border-gray-300
+                    rounded-lg outline-none focus:ring-1
+                    focus:ring-green-500 focus:border-green-500"
+                  >
+                    <option value="">Select Farming Type</option>
+                    <option value="Organic Farming">Organic Farming</option>
+                    <option value="Natural Farming">Natural Farming</option>
+                    <option value="Conventional Farming">
+                      Conventional Farming
+                    </option>
+                    <option value="Mixed Farming">Mixed Farming</option>
+                    <option value="Commercial Farming">
+                      Commercial Farming
+                    </option>
+                    <option value="Integrated Farming">
+                      Integrated Farming
+                    </option>
+                    <option value="Other">Other</option>
+                  </select>
+
+                  {errors.farmingType && (
+                    <p className="text-red-500 text-xs mt-1">
+                      {errors.farmingType.message}
+                    </p>
+                  )}
+                </div>
               </div>
-              <FormField
-                label="Farming Type"
-                name="farmingType"
-                options={[
-                  "Traditional Farming",
-                  "Conventional Farming",
-                  "Organic Farming",
-                  "Natural Farming",
-                  "Chemical Farming",
-                  "Mixed Farming",
-                  "Integrated Farming",
-                  "Commercial Farming",
-                  "Subsistence Farming",
-                  "Intensive Farming",
-                  "Extensive Farming",
-                  "Dryland Farming",
-                  "Rainfed Farming",
-                  "Irrigated Farming",
-                  "Precision Farming",
-                  "Smart Farming",
-                  "Sustainable Farming",
-                  "Regenerative Farming",
-                  "Contract Farming",
-                  "Cooperative Farming",
-                  "Polyhouse Farming",
-                  "Greenhouse Farming",
-                  "Shade Net Farming",
-                  "Protected Farming",
-                  "Hydroponic Farming",
-                  "Aquaponic Farming",
-                  "Aeroponic Farming",
-                  "Vertical Farming",
-                  "Agroforestry",
-                  "Permaculture",
-                  "Biodynamic Farming",
-                  "Zero Budget Natural Farming",
-                  "Terrace Farming",
-                  "Other",
-                ]}
-                register={register}
-                error={errors.farmingType}
-              />
             </div>
           </section>
+
+          <div className="col-span-full grid grid-cols-1 md:grid-cols-2 gap-6 w-full">
+            {/* Animal Husbandry */}
+            <div className="w-full">
+              <label className="block text-sm font-semibold text-gray-800 mb-3">
+                Do you also practice animal husbandry?
+                <span className="text-red-500"> *</span>
+              </label>
+
+              <div className="flex items-center gap-8">
+                <label className="flex items-center gap-2 text-sm text-gray-800 cursor-pointer">
+                  <input
+                    type="radio"
+                    value="Yes"
+                    {...register("animalHusbandry")}
+                    className="w-4 h-4 accent-green-600"
+                  />
+                  Yes
+                </label>
+
+                <label className="flex items-center gap-2 text-sm text-gray-800 cursor-pointer">
+                  <input
+                    type="radio"
+                    value="No"
+                    {...register("animalHusbandry")}
+                    className="w-4 h-4 accent-green-600"
+                  />
+                  No
+                </label>
+              </div>
+
+              {errors.animalHusbandry && (
+                <p className="text-red-500 text-xs mt-1">
+                  {errors.animalHusbandry.message}
+                </p>
+              )}
+            </div>
+
+            {/* Crop Selling Location */}
+            <div className="w-full">
+              <label
+                htmlFor="cropSellingLocation"
+                className="block text-sm font-semibold text-gray-800 mb-2"
+              >
+                Where do you sell your crops?
+                <span className="text-red-500"> *</span>
+              </label>
+
+              <input
+                id="cropSellingLocation"
+                type="text"
+                placeholder="Enter crop selling location"
+                {...register("cropSellingLocation")}
+                className="w-full h-12 px-5 text-sm font-normal
+      text-gray-800 bg-gray-50 border border-gray-300
+      rounded-lg outline-none focus:border-green-500"
+              />
+
+              {errors.cropSellingLocation && (
+                <p className="text-red-500 text-xs mt-1">
+                  {errors.cropSellingLocation.message}
+                </p>
+              )}
+            </div>
+          </div>
 
           {/* =========================
               DECLARATION CHECKBOX
@@ -569,7 +634,7 @@ function RegistrationForm() {
               disabled:opacity-50
             "
           >
-            {isSubmitting ? "Submitting..." : "Register Farmer →"}
+            {isSubmitting ? "Submitting..." : "Send OTP →"}
           </button>
 
           {/* =========================
