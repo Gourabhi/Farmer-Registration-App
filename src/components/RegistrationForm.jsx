@@ -228,7 +228,7 @@ function RegistrationForm() {
               sm:text-3xl
             "
           >
-            Farmer Registration
+            Registration Form
           </h1>
 
           <p
