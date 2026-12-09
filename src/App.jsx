@@ -1,14 +1,7 @@
-
-import './App.css'
-import RegistrationForm from "./components/RegistrationForm";
+import RegistrationSelector from "./components/RegistrationSelector";
 
 function App() {
-
-  return (
-    <>
-    <RegistrationForm />
-    </>
-  )
+  return <RegistrationSelector />;
 }
 
-export default App
+export default App;

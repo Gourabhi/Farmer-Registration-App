@@ -16,7 +16,7 @@ export const farmerSchema = z
       .string()
       .regex(/^[6-9][0-9]{9}$/, "Enter a valid 10-digit mobile number"),
 
-    email: z.string().trim().email("Enter a valid email address"),
+    //email: z.string().trim().email("Enter a valid email address"),
 
     gender: z.enum(["Male", "Female", "Other"], {
       message: "Select gender",
