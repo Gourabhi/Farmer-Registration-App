@@ -35,8 +35,6 @@ export default function CropMultiSelect({
         <span className="text-red-500"> *</span>
       </label>
 
-      {/* Dropdown Button */}
-
       <button
         type="button"
         disabled={disabled}
@@ -57,14 +55,11 @@ export default function CropMultiSelect({
         <span>{open && !disabled ? "▲" : "▼"}</span>
       </button>
 
-      {/* Dropdown List */}
 
       {open && !disabled && (
         <div className="absolute z-50 mt-2 w-full
         rounded-lg border border-gray-200 bg-white
         p-3 shadow-lg">
-
-          {/* Search Input */}
 
           <input
             type="text"
@@ -76,7 +71,6 @@ export default function CropMultiSelect({
             outline-none focus:border-green-600"
           />
 
-          {/* Select All */}
 
           <label className="mb-2 flex cursor-pointer
           items-center gap-3 border-b p-2">
@@ -94,7 +88,6 @@ export default function CropMultiSelect({
 
           </label>
 
-          {/* Crop Options */}
 
           <div className="max-h-56 overflow-y-auto">
 
@@ -125,8 +118,6 @@ export default function CropMultiSelect({
 
           </div>
 
-          {/* Done Button */}
-
           <button
             type="button"
             onClick={() => {
@@ -143,7 +134,6 @@ export default function CropMultiSelect({
         </div>
       )}
 
-      {/* Selected Crops */}
 
       <div className="mt-2 flex flex-wrap gap-2">
 

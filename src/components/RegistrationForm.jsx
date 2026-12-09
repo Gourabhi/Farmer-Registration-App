@@ -364,10 +364,6 @@ function RegistrationForm() {
             </div>
           </section>
 
-          {/* =========================
-              03 AGRICULTURAL INFORMATION
-          ========================= */}
-
           <section className={sectionStyle}>
             <h2 className={headingStyle}>03 · Agricultural Information</h2>
 
@@ -426,7 +422,6 @@ function RegistrationForm() {
               </div>
 
               <div className="col-span-full grid grid-cols-1 md:grid-cols-2 gap-6 w-full">
-                {/* Irrigation Type */}
                 <div>
                   <label className="block text-sm font-semibold text-gray-800 mb-2">
                     Irrigation Type <span className="text-red-500">*</span>
@@ -457,8 +452,6 @@ function RegistrationForm() {
                     </p>
                   )}
                 </div>
-
-                {/* Farming Type */}
                 <div>
                   <label className="block text-sm font-semibold text-gray-800 mb-2">
                     Farming Type <span className="text-red-500">*</span>
@@ -533,8 +526,6 @@ function RegistrationForm() {
                 </p>
               )}
             </div>
-
-            {/* Crop Selling Location */}
             <div className="w-full">
               <label
                 htmlFor="cropSellingLocation"
@@ -561,10 +552,6 @@ function RegistrationForm() {
               )}
             </div>
           </div>
-
-          {/* =========================
-              DECLARATION CHECKBOX
-          ========================= */}
 
           <div className="mb-6">
             <div className="flex items-start gap-3">
@@ -605,11 +592,6 @@ function RegistrationForm() {
               </p>
             )}
           </div>
-
-          {/* =========================
-              SUBMIT BUTTON
-          ========================= */}
-
           <button
             type="submit"
             disabled={isSubmitting}
@@ -636,11 +618,6 @@ function RegistrationForm() {
           >
             {isSubmitting ? "Submitting..." : "Send OTP →"}
           </button>
-
-          {/* =========================
-              SUCCESS MESSAGE
-          ========================= */}
-
           {success && (
             <div
               role="status"
@@ -660,11 +637,6 @@ function RegistrationForm() {
               Form validated successfully! Demo data is not saved.
             </div>
           )}
-
-          {/* =========================
-              FOOTER
-          ========================= */}
-
           <p
             className="
               mt-6

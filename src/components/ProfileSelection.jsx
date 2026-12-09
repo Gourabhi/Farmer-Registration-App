@@ -66,8 +66,6 @@ export default function ProfileSelection({
               }`}
             >
 
-              {/* Selection Icon */}
-
               <div className="absolute top-5 right-5">
                 {isSelected ? (
                   <div className="bg-green-600 text-white rounded-full p-2">
@@ -80,8 +78,6 @@ export default function ProfileSelection({
                   />
                 )}
               </div>
-
-              {/* Profile Image */}
 
               <div className="profile-image">
 
@@ -101,8 +97,6 @@ export default function ProfileSelection({
 
               </div>
 
-              {/* Profile Title */}
-
               <h3 className="relative z-10 text-2xl font-bold text-green-950">
                 {profile.title}
               </h3>
@@ -110,9 +104,6 @@ export default function ProfileSelection({
               <p className="relative z-10 text-gray-700 mt-2 mb-7">
                 {profile.description}
               </p>
-
-              {/* Register Button */}
-
               <div
                 className={`profile-button ${
                   isSelected ? "selected-button" : ""
@@ -128,8 +119,6 @@ export default function ProfileSelection({
                   <ArrowRight size={22} />
                 )}
               </div>
-
-              {/* Decorative Green Waves */}
 
               <div className="card-wave wave-one" />
               <div className="card-wave wave-two" />

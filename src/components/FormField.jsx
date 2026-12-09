@@ -40,7 +40,6 @@ function FormField({
 
     <div className="flex flex-col gap-2">
 
-      {/* Field Label */}
 
       <label
         htmlFor={name}
@@ -53,9 +52,6 @@ function FormField({
         </span>
 
       </label>
-
-
-      {/* Dropdown Field */}
 
       {options ? (
 
@@ -99,8 +95,6 @@ function FormField({
 
       ) : (
 
-        /* Normal Input Field */
-
         <input
           id={name}
           type={type}
@@ -114,9 +108,6 @@ function FormField({
         />
 
       )}
-
-
-      {/* Validation Error */}
 
       {error && (
 
