@@ -180,13 +180,17 @@ export default function RegistrationSelector() {
 
         {selectedProfile === "farmer" && (
           <div className="mx-auto mt-10 max-w-6xl rounded-3xl bg-white/95 p-4 shadow-xl md:p-8">
-            <RegistrationForm />
+           <RegistrationForm
+            onBack={() => setSelectedProfile("")}
+           />
           </div>
         )}
 
         {selectedProfile === "agronomist" && (
           <div className="mx-auto mt-10 max-w-6xl rounded-3xl bg-white/95 p-4 shadow-xl md:p-8">
-            <AgronomistForm />
+           <AgronomistForm
+            onBack={() => setSelectedProfile("")}
+           />
           </div>
         )}
 

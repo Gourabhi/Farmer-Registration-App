@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-html,
+/* html,
 body,
 #root {
   margin: 0;
@@ -19,4 +19,34 @@ body {
 
 button {
   cursor: pointer;
+} */
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+html {
+  box-sizing: border-box;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+body {
+  display: block !important;
+  min-width: 320px;
+  font-family: Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+#root {
+  max-width: none !important;
+  text-align: left;
 }

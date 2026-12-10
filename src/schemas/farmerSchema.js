@@ -60,8 +60,6 @@ cropSellingLocation: z
   .min(2, "Please enter crop selling location")
   .max(150, "Maximum 150 characters allowed"),
 
-    // Declaration
-
     declaration: z
       .boolean()
       .refine((value) => value === true, "Please accept the declaration"),
